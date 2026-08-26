@@ -152,11 +152,15 @@ Install-ModuleIfNotInstalled -moduleName Microsoft.Graph
 Connect-MgGraph -Scopes 'GroupMember.Read.All', 'Group.Read.All' -NoWelcome
 
 $Group = Get-MgGroup -Filter "DisplayName eq '$GroupName'"
+if ([string]::IsNullOrEmpty($Group))  {
+    Write-Warning "Unable to get Group from GroupName.  Please check the name and try again."
+    exit 1
+}
 $Members = Get-MgGroupMember -GroupId $Group.Id -All
 #$Members | Format-List -Property *
 ### Sorting isn't working.  Maybe the attribute 'UserPrincipalName
-# $SortedMembers = $Members | Sort-Object @{Expression = { $_.AdditionalProperties['UserPrincipalName'] }; Ascending = $true }
-foreach ($member in $Members) {
+$SortedMembers = $Members | Sort-Object @{Expression = { $_.AdditionalProperties['UserPrincipalName'] }; Ascending = $true }
+foreach ($member in $SortedMembers) {
     # $member
     $user = Convert-ObjectId2User -ObjectId $member.Id
     $user
