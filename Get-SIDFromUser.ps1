@@ -3,16 +3,51 @@
         Gets the SID for the designated user.
 
     .DESCRIPTION
-        Gets the SID for the designated user.
+        Resolves the SID for a user, supporting three lookup modes via parameter sets: a domain
+        user (default), a local user/built-in account (-Local), or an Entra ID user (-Entra).
 
-    .PARAMETERS
+    .PARAMETER Username
+        [string] The username to look up. Mandatory in all parameter sets.
+
+    .PARAMETER CanonicalName
+        [string] The canonical name for the user to lookup. Optional. Valid in the "Domain" and "Entra" parameter sets.
+
+    .PARAMETER SamAccountName
+        [string] The samAccountName for the user to lookup. Optional. Valid in the "Domain" parameter set.
+
+    .PARAMETER UserDomain
+        [string] The domain of the username. Optional, defaults to "TESTDOMAIN". Valid in the "Domain" parameter set.
+
+    .PARAMETER Local
+        [switch] Use this switch for local users (like BUILT-IN/Administrator). Valid in the "Local" parameter set.
+
+    .PARAMETER Entra
+        [switch] Use this switch to force a connection to Microsoft Graph (if needed) to collect data
+        from Entra ID, instead of an on-premises directory service. Valid in the "Entra" parameter set.
 
     .INPUTS
+        None. This script does not accept pipeline input.
 
     .OUTPUTS
+        System.String
+        The resolved SID value for the specified user.
 
     .EXAMPLE
+        PS> .\Get-SIDFromUser.ps1 -Username jdoe -UserDomain CONTOSO
 
+        Resolves the SID for the domain user CONTOSO\jdoe.
+
+    .EXAMPLE
+        PS> .\Get-SIDFromUser.ps1 -Username Administrator -Local
+
+        Resolves the SID for the local built-in Administrator account.
+
+    .EXAMPLE
+        N/A - This script does not accept pipeline input by default (-Username is not bound from the
+        pipeline). The workaround below splats a piped hashtable onto the parameters, but this is not
+        native pipeline support and may produce unpredictable results.
+
+        PS> @{Username='jdoe'} | ForEach-Object { .\Get-SIDFromUser.ps1 @_ -Entra }
 #>
 
 [CmdletBinding(DefaultParameterSetName = "Entra")]

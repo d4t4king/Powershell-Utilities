@@ -9,9 +9,23 @@
     .PARAMETER ObjectId
         The Entra ID Object ID of the user to lookup. This should be a valid GUID format.
     
+    .INPUTS
+        System.String
+        You can pipe an Entra object ID (or an object with a property mapped to ObjectId) to this script.
+
+    .OUTPUTS
+        Microsoft.Graph.PowerShell.Models.IMicrosoftGraphUser
+        Returns UserPrincipalName, DisplayName, Surname, GivenName, and ID for the matched user.
+
     .EXAMPLE
-        Convert-ObjectId2User -ObjectId "a7d8bc73-121d-4355-bab4-8cbf34530232"
-        This command will retrieve the user information for the specified Object ID.
+        PS> .\Get-UserFromEntraObjectID.ps1 -ObjectId "a7d8bc73-121d-4355-bab4-8cbf34530232"
+
+        Retrieves the user information for the specified Object ID.
+
+    .EXAMPLE
+        PS> "a7d8bc73-121d-4355-bab4-8cbf34530232" | .\Get-UserFromEntraObjectID.ps1
+
+        Pipes an Entra object ID into the script to retrieve the corresponding user information.
 #>
 
 Param(

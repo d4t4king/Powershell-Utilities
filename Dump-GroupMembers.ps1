@@ -4,8 +4,31 @@
     Check the members of the admin group (for 2016 server upgrades)
 
     .DESCRIPTION
-    Check the members of the admin group (for 2016 server upgrades)
+    Connects to Microsoft Graph, resolves the specified Entra/AD group by display name, and lists
+    its members sorted by UserPrincipalName. Installs the Microsoft.Graph module automatically if
+    it is not already present.
 
+    .PARAMETER GroupName
+    [string] The display name of the group whose members should be listed. Mandatory. Accepts
+    pipeline input by value or by property name.
+
+    .INPUTS
+    System.String
+    You can pipe a group name (or an object with a GroupName-mapped property) to this script.
+
+    .OUTPUTS
+    Microsoft.Graph.PowerShell.Models.IMicrosoftGraphUser
+    Returns UserPrincipalName, DisplayName, Surname, and GivenName for each group member.
+
+    .EXAMPLE
+    PS> .\Dump-GroupMembers.ps1 -GroupName "Server Admins"
+
+    Lists the members of the "Server Admins" group.
+
+    .EXAMPLE
+    PS> "Server Admins" | .\Dump-GroupMembers.ps1
+
+    Pipes a group name into the script to list its members.
 #>
 
 [CmdletBinding()]

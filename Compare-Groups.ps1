@@ -1,11 +1,36 @@
 <#
-
-
     .SYNOPSIS
     Compares the group membership for the 2 specified users.
-    .DESCRIPTION
-    Compares the group membership for the 2 specified users.
 
+    .DESCRIPTION
+    Connects to Microsoft Entra ID (using the Microsoft.Entra module) and retrieves the group
+    memberships for two users, then compares the two membership lists and reports which groups
+    are common to both users and which are unique to each.
+
+    .PARAMETER UserOne
+    [string] The first user to compare (UPN or object ID accepted by Get-EntraUserMembership). Mandatory.
+
+    .PARAMETER UserTwo
+    [string] The second user to compare (UPN or object ID accepted by Get-EntraUserMembership). Mandatory.
+
+    .INPUTS
+    None. This script does not accept pipeline input.
+
+    .OUTPUTS
+    Microsoft.Graph.PowerShell.Models comparison objects (from Compare-Object), showing group IDs
+    that are equal, or unique to -UserOne (SideIndicator '<=') or -UserTwo (SideIndicator '=>').
+
+    .EXAMPLE
+    PS> .\Compare-Groups.ps1 -UserOne alice@contoso.com -UserTwo bob@contoso.com
+
+    Compares the group memberships of alice@contoso.com and bob@contoso.com.
+
+    .EXAMPLE
+    N/A - This script does not accept pipeline input by default (-UserOne and -UserTwo are not bound
+    from the pipeline). The workaround below splats a piped hashtable onto the parameters, but this
+    is not native pipeline support and may produce unpredictable results.
+
+    PS> @{UserOne='alice@contoso.com'; UserTwo='bob@contoso.com'} | ForEach-Object { .\Compare-Groups.ps1 @_ }
 #>
 
 Param(
