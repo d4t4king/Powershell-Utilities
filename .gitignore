@@ -1,0 +1,56 @@
+# Data files (project-specific requirement)
+*.csv
+*.xlsx
+
+# Windows
+# https://github.com/github/gitignore/blob/main/Global/Windows.gitignore
+
+# Windows thumbnail cache files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+
+# Dump file
+*.stackdump
+
+# Folder config file
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+# PowerShell
+# https://github.com/github/gitignore (no official PowerShell template; entries below are common conventions)
+*.ps1xml.bak
+*.psd1.bak
+
+# PowerShell module build/test artifacts
+Output/
+TestResults/
+*.Tests.xml
+*.coverage.xml
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Secrets / credentials
+*.pfx
+*.pem
+*.key
+secrets.json
