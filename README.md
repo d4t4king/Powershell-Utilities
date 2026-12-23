@@ -7,6 +7,9 @@ Basic utilities written in powershell.
 ### Compare-MD5Sum.ps1
 > Similar to the linux `md5sum` utility, this script gets the MD5 hash of a file and/or compares the hash with the *.asc/.md5 file.
 
+### Compare-Hash.ps1
+> Calculates or verifies a file hash using MD5, SHA1, SHA256, SHA384, or SHA512.
+
 ### Dump-GroupMembers.ps1
 > Dumps the members of the specified EntraID group.  
 
